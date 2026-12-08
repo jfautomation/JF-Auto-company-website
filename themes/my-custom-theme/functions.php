@@ -110,25 +110,21 @@ function render_custom_carousel_indicators($carousel_id, $images) {
     if (empty($images)) return;
     ?>
 
-    <div class="w-100 d-flex justify-content-end gap-2">
+<div class="w-100 d-flex justify-content-end gap-2">
 
-        <span role="button"
-              data-bs-target="#<?php echo esc_attr($carousel_id); ?>"
-              data-bs-slide="prev"
-              class="indicator-container bg-light cursor-pointer">
-            <i class="bi bi-arrow-left"></i>
-        </span>
+    <span role="button" data-bs-target="#<?php echo esc_attr($carousel_id); ?>" data-bs-slide="prev"
+        class="indicator-container bg-light cursor-pointer">
+        <i class="bi bi-arrow-left"></i>
+    </span>
 
-        <span role="button"
-              data-bs-target="#<?php echo esc_attr($carousel_id); ?>"
-              data-bs-slide="next"
-              class="indicator-container bg-light cursor-pointer">
-            <i class="bi bi-arrow-right"></i>
-        </span>
+    <span role="button" data-bs-target="#<?php echo esc_attr($carousel_id); ?>" data-bs-slide="next"
+        class="indicator-container bg-light cursor-pointer">
+        <i class="bi bi-arrow-right"></i>
+    </span>
 
-    </div>
+</div>
 
-    <?php
+<?php
 }
 
 
@@ -274,3 +270,106 @@ add_filter('wpseo_canonical', function ($canonical) {
 
     return $canonical;
 }, 999);
+
+
+/* =========================================================
+   JF AUTOMATION - CONTACT FORM 7 MARKETING SPAM FILTER
+========================================================= */
+
+add_filter(
+    'wpcf7_spam',
+    'jf_automation_marketing_spam_filter',
+    20,
+    2
+);
+
+function jf_automation_marketing_spam_filter($spam, $submission) {
+
+    // Respect spam decisions made by other filters.
+    if ($spam) {
+        return true;
+    }
+
+    if (!$submission instanceof WPCF7_Submission) {
+        return false;
+    }
+
+    // Retrieve submitted fields.
+    $data = $submission->get_posted_data();
+
+    if (!is_array($data)) {
+        return false;
+    }
+
+    // Only target the JF Automation contact form.
+    $required_fields = [
+        'your-name',
+        'your-last-name',
+        'company-name',
+        'your-email',
+        'your-message',
+    ];
+
+    foreach ($required_fields as $field) {
+        if (!array_key_exists($field, $data)) {
+            return false;
+        }
+    }
+
+    // Collect submitted text.
+    $content = '';
+
+    foreach ($required_fields as $field) {
+
+        if (isset($data[$field]) && is_string($data[$field])) {
+            $content .= ' ' . wp_strip_all_tags($data[$field]);
+        }
+    }
+
+    // Common unsolicited marketing phrases.
+    $spam_patterns = [
+
+        // SEO solicitations.
+        '/\bseo services\b/i',
+        '/\bseo audit\b/i',
+        '/\bfree seo report\b/i',
+        '/\bseo agency\b/i',
+        '/\bsearch engine optimization services\b/i',
+
+        // Backlinks and guest posts.
+        '/\bbacklinks?\b/i',
+        '/\blink building\b/i',
+        '/\bguest post(ing)?\b/i',
+        '/\blink exchange\b/i',
+        '/\bsponsored post(s)?\b/i',
+
+        // Website and digital marketing.
+        '/\bdigital marketing agency\b/i',
+        '/\bwebsite redesign services\b/i',
+        '/\bweb design services\b/i',
+        '/\bwebsite traffic services\b/i',
+        '/\bfree website audit\b/i',
+
+        // Common sales pitches.
+        '/\bfirst page of google\b/i',
+        '/\bguaranteed google rankings\b/i',
+        '/\bimprove your search rankings\b/i',
+        '/\bincrease your domain authority\b/i',
+    ];
+
+    // Check for marketing spam.
+    foreach ($spam_patterns as $pattern) {
+
+        if (preg_match($pattern, $content)) {
+
+            $submission->add_spam_log([
+                'agent'  => 'jf_automation_marketing_filter',
+                'reason' => 'Unsolicited SEO or marketing solicitation detected.',
+            ]);
+
+            return true;
+        }
+    }
+
+    return false;
+}
