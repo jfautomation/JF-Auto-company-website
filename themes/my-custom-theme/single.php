@@ -108,7 +108,7 @@
                 <li class="breadcrumb-item active small-text" aria-current="page"><?php the_title(); ?></li>
             </ol>
         </nav>
-        <!-- <h1 class="fw-semibold mt-4"><?php the_title(); ?></h1> -->
+        git
         <p class="fw-semibold mt-4 mb-1">
             J F Automation on <?php the_time('F j, Y'); ?>
         </p>
