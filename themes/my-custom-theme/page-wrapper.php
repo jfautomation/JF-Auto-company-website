@@ -57,7 +57,6 @@ if (is_front_page()) {
 
         echo '</ol>';
         echo '</nav>';
-        echo '<h1>' . esc_html(get_the_title($page_id)) . '</h1>';
         echo '<div class="mt-4">';
         the_content();
         echo '</div></div>';
