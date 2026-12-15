@@ -101,19 +101,19 @@
 
 <section class="pb-5">
     <div class="container blog-post-wrapper white-page-section">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb pb-2 d-flex align-items-center">
-                    <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>">Home</a></li>
-                    <li class="breadcrumb-item"><a href="<?php echo home_url('/blog'); ?>">Blog</a></li>
-                    <li class="breadcrumb-item active small-text" aria-current="page"><?php the_title(); ?></li>
-                </ol>
-            </nav>
-            <h1 class="fw-semibold mt-4"><?php the_title(); ?></h1>
-            <p class="fw-semibold mt-4 mb-1">
-                J F Automation on <?php the_time('F j, Y'); ?>
-            </p>
-            <small class="text-muted"><?php the_time('F j, Y'); ?></small>
-       
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb pb-2 d-flex align-items-center">
+                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>">Home</a></li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url('/blog'); ?>">Blog</a></li>
+                <li class="breadcrumb-item active small-text" aria-current="page"><?php the_title(); ?></li>
+            </ol>
+        </nav>
+        <!-- <h1 class="fw-semibold mt-4"><?php the_title(); ?></h1> -->
+        <p class="fw-semibold mt-4 mb-1">
+            J F Automation on <?php the_time('F j, Y'); ?>
+        </p>
+        <small class="text-muted"><?php the_time('F j, Y'); ?></small>
+
 
         <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
 
