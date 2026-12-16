@@ -37,6 +37,188 @@
   --border-light: #d7d7d7;
 }
 
+
+/* =========================================
+   JF AUTOMATION - SHARED PAGE STYLES
+   Applies to existing JF page wrappers
+   ========================================= */
+
+:is(
+  .jf-hmi-page,
+  .jf-motor-page,
+  .jf-servo-page,
+  .jf-drive-page,
+  .jf-power-module-page
+) {
+  --jf-navy: #142b45;
+  --jf-blue: #1675c5;
+  --jf-light: #f3f7fb;
+  --jf-border: #dce5ee;
+  --jf-text: #435466;
+
+  color: var(--jf-text);
+  line-height: 1.7;
+}
+
+/* HEADINGS */
+:is(
+  .jf-hmi-page,
+  .jf-motor-page,
+  .jf-servo-page,
+  .jf-drive-page,
+  .jf-power-module-page
+) h1,
+:is(
+  .jf-hmi-page,
+  .jf-motor-page,
+  .jf-servo-page,
+  .jf-drive-page,
+  .jf-power-module-page
+) h2,
+:is(
+  .jf-hmi-page,
+  .jf-motor-page,
+  .jf-servo-page,
+  .jf-drive-page,
+  .jf-power-module-page
+) h3 {
+  color: var(--jf-navy);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) h1 {
+  font-size: 2.2rem;
+  margin-bottom: 18px;
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) h2 {
+  font-size: 1.65rem;
+  margin-bottom: 18px;
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+/* TEXT AND LINKS */
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) p {
+  margin-bottom: 15px;
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) a {
+  color: var(--jf-blue);
+  text-decoration: underline;
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) a:hover {
+  color: var(--jf-navy);
+}
+
+/* SECTIONS */
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-section {
+  margin-top: 0;
+  margin-bottom: 38px;
+  padding-top: 0;
+}
+
+/* BRAND CARDS */
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-brand-card {
+  height: 100%;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--jf-border);
+  border-left: 4px solid var(--jf-blue);
+  border-radius: 8px;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-brand-card:hover {
+  box-shadow: 0 6px 18px rgba(20,43,69,.09);
+  transform: translateY(-2px);
+}
+
+/* CALLOUT BOXES */
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-callout {
+  background: #eaf4fc;
+  border-left: 4px solid var(--jf-blue);
+  padding: 20px 22px;
+  border-radius: 6px;
+  margin: 24px 0;
+}
+
+/* SERVICE CARDS */
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-service-card {
+  height: 100%;
+  background: var(--jf-light);
+  border: 1px solid var(--jf-border);
+  border-radius: 8px;
+  padding: 22px;
+}
+
+/* FAQ */
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-faq {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--jf-border);
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-faq:last-child {
+  border-bottom: 0;
+}
+
+/* PRODUCT IMAGES */
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-product-image {
+  text-align: center;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--jf-border);
+  border-radius: 8px;
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-product-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* CONTACT PANEL */
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-contact {
+  background: var(--jf-navy);
+  color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  margin-top: 35px;
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-contact h2,
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-contact h3 {
+  color: #fff;
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-contact a {
+  color: #a9d8ff;
+}
+
+:is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-contact p {
+  margin-bottom: 8px;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 767px) {
+  :is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) h1 {
+    font-size: 1.8rem;
+  }
+
+  :is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) h2 {
+    font-size: 1.4rem;
+  }
+
+  :is(.jf-hmi-page, .jf-motor-page, .jf-servo-page, .jf-drive-page, .jf-power-module-page) .jf-contact {
+    padding: 22px;
+  }
+}
+
+
 h2 {
   font-weight: bold;
 }
