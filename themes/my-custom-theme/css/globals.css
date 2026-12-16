@@ -234,6 +234,23 @@
   color: #fff;
 }
 
+/* Images on SEO content pages */
+.jf-content-image {
+  display: block;
+  width: 380px;
+  max-width: 100%;
+  margin: 25px 0 35px;
+  text-align: left;
+}
+
+.jf-content-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 /* =========================================
    MOBILE RESPONSIVENESS
    ========================================= */
