@@ -251,6 +251,11 @@
   border-radius: 8px;
 }
 
+.jf-banner-no-padding {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
 /* =========================================
    MOBILE RESPONSIVENESS
    ========================================= */
