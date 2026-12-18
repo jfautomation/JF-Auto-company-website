@@ -25,9 +25,7 @@ get_template_part('partials/page-layout-hero', null, array(
 
     <!-- Editable WordPress Page Content -->
     <?php if ( trim( get_the_content() ) ) : ?>
-    <div class="all-products-page-content">
-        <?php the_content(); ?>
-    </div>
+
     <?php endif; ?>
 
     <!-- Existing Section Header -->
@@ -39,7 +37,6 @@ get_template_part('partials/page-layout-hero', null, array(
 
     <!-- Existing Products Grid -->
     <?php get_template_part('partials/products-grid'); ?>
-
 </div>
 
 <?php endwhile; endif; ?>
