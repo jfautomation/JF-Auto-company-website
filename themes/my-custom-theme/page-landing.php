@@ -12,7 +12,10 @@
 
 <div class="landing-page-content">
     <?php get_template_part('partials/landing-page-hero')?>
-    <?php the_content(); ?>
+    <!-- WordPress Dashboard Content -->
+    <div class="container">
+        <?php the_content(); ?>
+    </div>
     <!-- <section>
         <div class="container">
             <div class="row">
