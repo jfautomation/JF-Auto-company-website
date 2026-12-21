@@ -1,4 +1,4 @@
-<?php
+<!-- <?php
 /**
  * Template Name: Please come back soon page
  */
@@ -22,14 +22,12 @@
 }
 
 @media (max-width: 347px) {
+
     /* hide the third link */
     .links-container .col:nth-child(3) {
         display: none !important;
     }
 }
-
-
-
 </style>
 
 <div class=" container pb-5 d-flex flex-column justify-content-center align-items-center">
@@ -60,4 +58,4 @@
     endfor; ?>
         </div>
     </div>
-</div>
+</div> -->
