@@ -165,6 +165,9 @@
 
 
 <div class="">
+    <div class="site-main-content">
+        <?php the_content(); ?>
+    </div>
     <div class="container pb-5">
         <div class="row gx-5">
             <div class="col-12 col-lg-6">
