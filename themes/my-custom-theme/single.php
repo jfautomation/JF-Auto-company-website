@@ -108,7 +108,6 @@
                 <li class="breadcrumb-item active small-text" aria-current="page"><?php the_title(); ?></li>
             </ol>
         </nav>
-        git
         <p class="fw-semibold mt-4 mb-1">
             J F Automation on <?php the_time('F j, Y'); ?>
         </p>
